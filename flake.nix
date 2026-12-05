@@ -5,23 +5,15 @@
     # Pin our primary nixpkgs repository. This is the main nixpkgs repository
     # we'll use for our configurations. Be very careful changing this because
     # it'll impact your entire system.
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
-
-    # We use the unstable nixpkgs repo for some packages.
-    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    home-manager-unstable = {
-      url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
-
     nix-darwin = {
-      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -32,7 +24,7 @@
   };
 
   outputs =
-    { nixpkgs, home-manager, home-manager-unstable, nix-darwin, system-manager, llm-agents, ... }:
+    { nixpkgs, home-manager, nix-darwin, system-manager, llm-agents, ... }:
     let
       username = "mizokami";
 
@@ -44,7 +36,7 @@
           specialArgs = { inherit username; };
           modules = [
             ./nix/modules/system/linux.nix
-            home-manager-unstable.nixosModules.home-manager
+            home-manager.nixosModules.home-manager
             {
               nixpkgs.hostPlatform = linuxSystem;
 
@@ -53,7 +45,7 @@
                 useUserPackages = true;
                 backupFileExtension = "backup";
                 users.${username} = {
-                  _module.args.pkgs = home-manager-unstable.inputs.nixpkgs.legacyPackages.${linuxSystem};
+                  _module.args.pkgs = nixpkgs.legacyPackages.${linuxSystem};
                   imports = [
                     ./nix/modules/home
                     ./nix/modules/home/linux.nix
