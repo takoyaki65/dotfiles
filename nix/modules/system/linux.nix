@@ -31,6 +31,12 @@ in
     pkgs.strace
   ];
   environment.etc."docker/daemon.json".source = dockerConfig;
+  environment.etc."sudoers.d/99-system-manager-path" = {
+    mode = "0440";
+    text = ''
+      Defaults secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin:/run/system-manager/sw/bin"
+    '';
+  };
 
   systemd.services.docker = {
     description = "Docker Application Container Engine";
