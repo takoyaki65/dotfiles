@@ -1,10 +1,7 @@
 { pkgs, ... }:
 
 {
-  home.packages = with pkgs; [
-    strace
-    xclip
-  ];
+  home.packages = [ pkgs.xclip ];
 
   # SSH preserves Ghostty's TERM value, but remote ncurses applications need
   # Ghostty's terminfo database on their search path to interpret it.

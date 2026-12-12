@@ -25,8 +25,11 @@ in
   };
   users.groups.docker = { };
 
-  # Nixpkgs' Docker CLI already includes Compose and Buildx.
-  environment.systemPackages = [ pkgs.docker ];
+  environment.systemPackages = [
+    # Nixpkgs' Docker CLI already includes Compose and Buildx.
+    pkgs.docker
+    pkgs.strace
+  ];
   environment.etc."docker/daemon.json".source = dockerConfig;
 
   systemd.services.docker = {
