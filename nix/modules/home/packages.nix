@@ -16,6 +16,7 @@
     zoxide
     bat
     eza
+    tree
     jq
     dust
     yazi
