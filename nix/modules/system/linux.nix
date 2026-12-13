@@ -29,6 +29,7 @@ in
     # Nixpkgs' Docker CLI already includes Compose and Buildx.
     pkgs.docker
     pkgs.strace
+    pkgs.util-linux
   ];
   environment.etc."docker/daemon.json".source = dockerConfig;
   environment.etc."sudoers.d/99-system-manager-path" = {
